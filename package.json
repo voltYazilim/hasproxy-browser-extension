@@ -1,0 +1,12 @@
+{
+  "name": "hasproxy-browser-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open-source Chrome, Edge & Firefox Manifest V3 Proxy Switcher with one-click paste parsing, silent auth, WebRTC leak guard, and live exit IP check.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "license": "MIT"
+}

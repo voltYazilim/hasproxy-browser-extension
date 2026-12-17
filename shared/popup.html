@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HasProxy Switcher & WebRTC Guard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-32.png" alt="HasProxy" width="22" height="22" />
+        <div>
+          <h1>HasProxy Switcher</h1>
+          <span class="subtitle">HTTP(S) · SOCKS5 · WebRTC Guard</span>
+        </div>
+      </div>
+      <span id="status-pill" class="pill pill-off">DIRECT</span>
+    </header>
+
+    <section class="ip-card" aria-label="Active exit IP">
+      <div class="ip-row">
+        <div>
+          <div class="label">CURRENT EXIT IP</div>
+          <div id="exit-ip" class="ip-value">Checking...</div>
+          <div id="exit-meta" class="ip-meta">Detecting country &amp; ISP</div>
+        </div>
+        <button id="btn-refresh-ip" class="btn-ghost" type="button" title="Refresh Exit IP">Check IP</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Profiles</h2>
+        <button id="btn-direct" class="btn-link" type="button">Use Direct</button>
+      </div>
+      <div id="profile-list" class="profile-list"></div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>Add / Quick Paste Proxy</h2>
+        <select id="default-scheme" aria-label="Default scheme">
+          <option value="socks5">SOCKS5</option>
+          <option value="http">HTTP</option>
+          <option value="https">HTTPS</option>
+        </select>
+      </div>
+      <input id="profile-name" type="text" placeholder="Profile name (e.g. US Residential)" autocomplete="off" />
+      <input
+        id="quick-paste"
+        type="text"
+        placeholder="host:port:user:pass or socks5://user:pass@host:port"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <div id="form-error" class="error-msg" hidden></div>
+      <div class="actions-row">
+        <button id="btn-save-connect" class="btn-primary" type="button">Save &amp; Connect</button>
+        <button id="btn-save-only" class="btn-secondary" type="button">Save</button>
+      </div>
+    </section>
+
+    <section class="section toggles">
+      <label class="toggle-row">
+        <div>
+          <span class="toggle-title">WebRTC Leak Guard</span>
+          <span class="toggle-desc">Disable non-proxied UDP while proxy is active</span>
+        </div>
+        <input id="webrtc-guard" type="checkbox" checked />
+      </label>
+      <details class="bypass-box">
+        <summary>Bypass domains (localhost, 127.0.0.1...)</summary>
+        <textarea id="bypass-list" rows="2" placeholder="localhost, 127.0.0.1, *.local"></textarea>
+        <button id="btn-save-bypass" class="btn-secondary btn-sm" type="button">Save bypass list</button>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <a href="https://hasproxy.com/en/tools/proxy-checker" target="_blank" rel="noopener noreferrer">Proxy Checker</a>
+      <span>·</span>
+      <a href="https://hasproxy.com/en/tools/my-ip" target="_blank" rel="noopener noreferrer">WebRTC Test</a>
+      <span>·</span>
+      <a href="https://hasproxy.com/en/pricing" target="_blank" rel="noopener noreferrer">Residential $1/GB</a>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
